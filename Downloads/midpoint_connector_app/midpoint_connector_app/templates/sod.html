@@ -1,0 +1,10 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>SoD Rules</h1><form method="post"><input type="hidden" name="action" value="add">
+<label>Rule Name</label><input type="text" name="rule_name">
+<label>Left Contains</label><input type="text" name="left_contains">
+<label>Right Contains</label><input type="text" name="right_contains">
+<label>Risk</label><select name="risk"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select>
+<button type="submit">Add Rule</button></form></div>
+<div class="card"><table><tr><th>#</th><th>Rule</th><th>Left</th><th>Right</th><th>Risk</th><th>Action</th></tr>{% for rule in rules %}<tr><td>{{ loop.index0 }}</td><td>{{ rule.rule_name }}</td><td>{{ rule.left_contains }}</td><td>{{ rule.right_contains }}</td><td>{{ rule.risk }}</td><td><form method="post"><input type="hidden" name="action" value="delete"><input type="hidden" name="index" value="{{ loop.index0 }}"><button class="inline" type="submit">Delete</button></form></td></tr>{% endfor %}</table></div>
+{% endblock %}

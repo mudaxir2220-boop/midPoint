@@ -1,0 +1,14 @@
+[
+  {
+    "rule_name": "Create Vendor + Approve Vendor",
+    "left_contains": "create vendor",
+    "right_contains": "approve vendor",
+    "risk": "High"
+  },
+  {
+    "rule_name": "Create Payment + Approve Payment",
+    "left_contains": "create payment",
+    "right_contains": "approve payment",
+    "risk": "High"
+  }
+]

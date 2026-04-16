@@ -1,0 +1,15 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Service Rules</h1><p class="small">Tune exact names, contains, prefixes, suffixes, single-word suspect names, OU white/black lists, and interactive indicators.</p>
+<form method="post">
+<label>Exact names</label><textarea name="exact_names">{{ rules.exact_names | join(", ") }}</textarea>
+<label>Contains</label><textarea name="contains">{{ rules.contains | join(", ") }}</textarea>
+<label>Starts with</label><textarea name="starts_with">{{ rules.starts_with | join(", ") }}</textarea>
+<label>Ends with</label><textarea name="ends_with">{{ rules.ends_with | join(", ") }}</textarea>
+<label>Single word suspects</label><textarea name="single_word_suspects">{{ rules.single_word_suspects | join(", ") }}</textarea>
+<label>OU whitelist</label><textarea name="ou_whitelist">{{ rules.ou_whitelist | join(", ") }}</textarea>
+<label>OU blacklist</label><textarea name="ou_blacklist">{{ rules.ou_blacklist | join(", ") }}</textarea>
+<label>Interactive keywords</label><textarea name="interactive_keywords">{{ rules.interactive_keywords | join(", ") }}</textarea>
+<label>Non-interactive keywords</label><textarea name="non_interactive_keywords">{{ rules.non_interactive_keywords | join(", ") }}</textarea>
+<button type="submit">Save Rules</button></form></div>
+{% endblock %}

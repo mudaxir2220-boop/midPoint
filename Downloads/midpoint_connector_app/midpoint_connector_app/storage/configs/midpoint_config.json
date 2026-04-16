@@ -1,0 +1,12 @@
+{
+  "base_url": "https://midpoint.example.com",
+  "auth_type": "basic",
+  "username": "",
+  "password": "",
+  "bearer_token": "",
+  "verify_ssl": true,
+  "users_endpoint": "/ws/rest/users",
+  "roles_endpoint": "/ws/rest/roles",
+  "orgs_endpoint": "/ws/rest/orgs",
+  "tasks_endpoint": "/ws/rest/tasks"
+}

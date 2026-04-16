@@ -1,0 +1,4 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>Exports</h1><table><tr><th>File</th><th>Download</th></tr>{% for f in export_files %}<tr><td>{{ f }}</td><td><a href="{{ url_for('download', filename=f) }}" style="color:#9ed0ff;">Download</a></td></tr>{% else %}<tr><td colspan="2">No exports available.</td></tr>{% endfor %}</table></div>
+{% endblock %}

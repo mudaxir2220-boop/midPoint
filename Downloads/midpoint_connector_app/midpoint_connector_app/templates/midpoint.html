@@ -1,0 +1,24 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>midPoint Connector</h1>
+<form method="post">
+<label>Base URL</label><input type="text" name="base_url" value="{{ config.base_url }}">
+<label>Auth Type</label><select name="auth_type"><option value="basic" {% if config.auth_type=='basic' %}selected{% endif %}>Basic</option><option value="bearer" {% if config.auth_type=='bearer' %}selected{% endif %}>Bearer</option></select>
+<label>Username</label><input type="text" name="username" value="{{ config.username }}">
+<label>Password</label><input type="password" name="password" value="{{ config.password }}">
+<label>Bearer Token</label><input type="text" name="bearer_token" value="{{ config.bearer_token }}">
+<label>Users Endpoint</label><input type="text" name="users_endpoint" value="{{ config.users_endpoint }}">
+<label>Roles Endpoint</label><input type="text" name="roles_endpoint" value="{{ config.roles_endpoint }}">
+<label>Orgs Endpoint</label><input type="text" name="orgs_endpoint" value="{{ config.orgs_endpoint }}">
+<label>Tasks Endpoint</label><input type="text" name="tasks_endpoint" value="{{ config.tasks_endpoint }}">
+<label><input type="checkbox" name="verify_ssl" {% if config.verify_ssl %}checked{% endif %} style="width:auto;"> Verify SSL</label>
+<button type="submit">Save Configuration</button></form>
+<a href="{{ url_for('midpoint_test') }}"><button>Test Users Endpoint</button></a>
+<a href="{{ url_for('midpoint_action', name='users') }}"><button>Preview Users</button></a>
+<a href="{{ url_for('midpoint_action', name='roles') }}"><button>Preview Roles</button></a>
+<a href="{{ url_for('midpoint_action', name='orgs') }}"><button>Preview Orgs</button></a>
+<a href="{{ url_for('midpoint_action', name='tasks') }}"><button>Preview Tasks</button></a>
+{% if connection_result %}<div class="card"><pre>{{ connection_result }}</pre></div>{% endif %}
+{% if api_preview %}<div class="card"><pre>{{ api_preview }}</pre></div>{% endif %}
+</div>
+{% endblock %}

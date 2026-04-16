@@ -1,0 +1,11 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>AD Analysis</h1>
+<form method="post" enctype="multipart/form-data"><label>Upload AD file</label><input type="file" name="file"><button type="submit">Upload</button></form>
+<form method="post">
+<label>Select uploaded AD file</label><select name="selected_file"><option value="">-- select --</option>{% for f in data_files %}<option value="{{ f }}">{{ f }}</option>{% endfor %}</select>
+<label>Select sheet</label><select name="selected_sheet"><option value="">-- auto / first sheet --</option>{% for s in sheet_names %}<option value="{{ s }}" {% if selected_sheet==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<button type="submit">Run AD Analysis</button></form></div>
+{% if summary %}<div class="card"><h2>Summary</h2><table>{% for k,v in summary.items() %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Preview</h2><table><tr><th>User</th><th>Service?</th><th>Score</th><th>Confidence</th><th>SPN</th><th>Password Never Expires</th><th>Status</th><th>Interactive</th><th>Reasons</th></tr>{% for row in preview %}<tr><td>{{ row.username }}</td><td>{{ row.service_account }}</td><td>{{ row.service_score }}</td><td>{{ row.confidence }}</td><td>{{ row.spn_present }}</td><td>{{ row.password_never_expires }}</td><td>{{ row.status }}</td><td>{{ row.interactive_indicator }}</td><td>{{ row.reasons }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

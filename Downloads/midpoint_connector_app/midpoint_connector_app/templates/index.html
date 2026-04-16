@@ -1,0 +1,15 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>midPoint Connector + IAM Analyst App</h1><p class="small">Free open-source IAM direction with local browser UI, local storage, midPoint connector scaffolding, service-account intelligence, false-positive workflow, remediation, and exports.</p></div>
+<div class="grid">
+<div class="card"><h2>Counts</h2><table>
+<tr><th>Data files</th><td>{{ charts.data_files }}</td></tr>
+<tr><th>Export files</th><td>{{ charts.export_files }}</td></tr>
+<tr><th>False positives</th><td>{{ charts.false_positives }}</td></tr>
+<tr><th>Open remediation</th><td>{{ charts.open_remediation }}</td></tr>
+</table></div>
+<div class="card"><h2>Charts</h2>
+<p>False positives</p><div class="chart" style="width: {{ 20 + charts.false_positives * 20 }}px;"></div>
+<p>Open remediation</p><div class="chart" style="width: {{ 20 + charts.open_remediation * 20 }}px;"></div>
+</div></div>
+{% endblock %}

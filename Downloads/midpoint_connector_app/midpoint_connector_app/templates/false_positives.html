@@ -1,0 +1,11 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="card"><h1>False Positive Review</h1>
+<form method="post"><input type="hidden" name="action" value="add">
+<label>Username</label><input type="text" name="username">
+<label>Reason</label><textarea name="reason"></textarea>
+<label>Reviewed By</label><input type="text" name="reviewed_by">
+<label>Date</label><input type="date" name="date">
+<button type="submit">Add Review Item</button></form></div>
+<div class="card"><table><tr><th>#</th><th>Username</th><th>Reason</th><th>Reviewed By</th><th>Date</th><th>Action</th></tr>{% for item in items %}<tr><td>{{ loop.index0 }}</td><td>{{ item.username }}</td><td>{{ item.reason }}</td><td>{{ item.reviewed_by }}</td><td>{{ item.date }}</td><td><form method="post"><input type="hidden" name="action" value="delete"><input type="hidden" name="index" value="{{ loop.index0 }}"><button class="inline" type="submit">Delete</button></form></td></tr>{% endfor %}</table></div>
+{% endblock %}

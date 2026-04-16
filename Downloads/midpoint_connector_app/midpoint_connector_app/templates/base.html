@@ -1,0 +1,27 @@
+
+<!doctype html><html><head><meta charset="utf-8"><title>midPoint IAM App</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0b1220;color:#fff;margin:0}
+.nav{background:#111a2b;padding:14px 22px;display:flex;gap:16px;flex-wrap:wrap}
+.nav a{color:#9ed0ff;text-decoration:none;font-weight:bold}
+.container{padding:22px}.card{background:#121c30;border:1px solid #26334c;border-radius:12px;padding:18px;margin-bottom:20px}
+input,select,textarea,button{width:100%;padding:10px;margin-top:6px;margin-bottom:12px;border-radius:8px;border:1px solid #42506b}
+button{background:#2e6df6;color:white;cursor:pointer;font-weight:bold}.inline{width:auto;display:inline-block}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #31415e;padding:8px;text-align:left;font-size:14px}th{background:#1c2940}
+.flash-success{background:#153f25;padding:10px;border-radius:8px;margin-bottom:12px}.flash-danger{background:#4b1f25;padding:10px;border-radius:8px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.small{color:#cfd8e6;font-size:14px}.chart{height:24px;background:#2e6df6;border-radius:8px}
+</style></head><body>
+<div class="nav">
+<a href="{{ url_for('index') }}">Dashboard</a>
+<a href="{{ url_for('midpoint_config') }}">midPoint Connector</a>
+<a href="{{ url_for('ad_analysis') }}">AD Analysis</a>
+<a href="{{ url_for('applications') }}">Application Review</a>
+<a href="{{ url_for('sod') }}">SoD Rules</a>
+<a href="{{ url_for('service_rules') }}">Service Rules</a>
+<a href="{{ url_for('false_positives') }}">False Positives</a>
+<a href="{{ url_for('remediation') }}">Remediation</a>
+<a href="{{ url_for('exports') }}">Exports</a>
+</div><div class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="flash-{{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</div></body></html>
